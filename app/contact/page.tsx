@@ -21,9 +21,12 @@ import {
 const servicesList = [
   "Web Development",
   "Mobile App Development",
-  "Custom Software",
-  "AI Integration",
-  "UI/UX & MVP",
+  "Custom Software & Cloud",
+  "AI & Automation",
+  "Digital Marketing",
+  "Technical SEO & Growth",
+  "Headless E-Commerce",
+  "UI/UX & Brand Design",
 ];
 
 const budgetRanges = [
@@ -34,7 +37,9 @@ const budgetRanges = [
 ];
 
 export default function ContactPage() {
-  const [selectedService, setSelectedService] = useState("Web Development");
+  const [selectedServices, setSelectedServices] = useState<string[]>([
+    "Web Development",
+  ]);
   const [selectedBudget, setSelectedBudget] = useState("$1,000 – $5,000");
   const [formData, setFormData] = useState({
     name: "",
@@ -48,6 +53,17 @@ export default function ContactPage() {
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const toggleService = (service: string) => {
+    setSelectedServices((prev) => {
+      if (prev.includes(service)) {
+        return prev.length > 1 ? prev.filter((s) => s !== service) : prev;
+      }
+      return [...prev, service];
+    });
+  };
+
+  const servicesSummary = selectedServices.join(", ");
 
   const handleCopy = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
@@ -66,7 +82,7 @@ export default function ContactPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          service: selectedService,
+          service: servicesSummary,
           budget: selectedBudget,
         }),
       });
@@ -81,7 +97,7 @@ export default function ContactPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Unable to send message. Please try WhatsApp.",
+          : "Unable to send message. Please try WhatsApp."
       );
     } finally {
       setLoading(false);
@@ -89,7 +105,7 @@ export default function ContactPage() {
   };
 
   const handleWhatsAppRedirect = () => {
-    const text = `Hi NEXORA Technologies!%0AName: ${formData.name || "Client"}%0AService: ${selectedService}%0ABudget: ${selectedBudget}%0ADetails: ${formData.message || "I would like to discuss a project."}`;
+    const text = `Hi NEXORA Technologies!%0AName: ${formData.name || "Client"}%0AServices: ${servicesSummary}%0ABudget: ${selectedBudget}%0ADetails: ${formData.message || "I would like to discuss a project."}`;
     window.open(`https://wa.me/923420442565?text=${text}`, "_blank");
   };
 
@@ -125,8 +141,8 @@ export default function ContactPage() {
           </h1>
 
           <p className="mt-3.5 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Share your project brief below. Our engineering team reviews every
-            inquiry directly and responds with a clear roadmap within 4 hours.
+            Share your project brief below. Our engineering & growth team
+            reviews every inquiry directly and responds within 4 hours.
           </p>
         </motion.div>
 
@@ -157,8 +173,8 @@ export default function ContactPage() {
                 </span>
               </div>
               <p className="mt-2.5 text-xs leading-relaxed text-slate-400">
-                Direct access to senior engineers — no middlemen, no generic
-                sales scripts.
+                Direct access to senior engineers & growth strategists — no
+                middlemen, no generic sales scripts.
               </p>
             </div>
 
@@ -309,7 +325,7 @@ export default function ContactPage() {
                 <p className="mt-2.5 max-w-md text-sm text-slate-400">
                   Thank you, <span className="text-white">{formData.name}</span>
                   . Your{" "}
-                  <span className="text-[#38BDF8]">{selectedService}</span>{" "}
+                  <span className="text-[#38BDF8]">{servicesSummary}</span>{" "}
                   inquiry has been delivered directly to our team’s inbox.
                 </p>
                 <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -339,26 +355,34 @@ export default function ContactPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
-                {/* Service Selector */}
+                {/* Multi-Select Service Selector */}
                 <div>
-                  <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    1. Select Service
-                  </label>
+                  <div className="flex items-center justify-between">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      1. Select Services
+                    </label>
+                    <span className="font-mono text-[10px] text-[#38BDF8]">
+                      {selectedServices.length} selected
+                    </span>
+                  </div>
                   <div className="mt-2.5 flex flex-wrap gap-2">
-                    {servicesList.map((service) => (
-                      <button
-                        type="button"
-                        key={service}
-                        onClick={() => setSelectedService(service)}
-                        className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
-                          selectedService === service
-                            ? "bg-gradient-to-r from-[#3B82F6] to-[#38BDF8] text-white shadow-md shadow-[#3B82F6]/30"
-                            : "border border-white/10 bg-[#0B1120]/70 text-slate-300 hover:border-[#38BDF8]/40 hover:text-white"
-                        }`}
-                      >
-                        {service}
-                      </button>
-                    ))}
+                    {servicesList.map((service) => {
+                      const isSelected = selectedServices.includes(service);
+                      return (
+                        <button
+                          type="button"
+                          key={service}
+                          onClick={() => toggleService(service)}
+                          className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                            isSelected
+                              ? "bg-gradient-to-r from-[#3B82F6] to-[#38BDF8] text-white shadow-md shadow-[#3B82F6]/30"
+                              : "border border-white/10 bg-[#0B1120]/70 text-slate-300 hover:border-[#38BDF8]/40 hover:text-white"
+                          }`}
+                        >
+                          {service}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 

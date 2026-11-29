@@ -8,6 +8,9 @@ import {
   Code2,
   Cpu,
   Sparkles,
+  Megaphone,
+  Search,
+  ShoppingCart,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
@@ -29,7 +32,7 @@ const services = [
     deliverables: [
       "Custom Next.js & React Web Apps",
       "Enterprise Admin Panels",
-      "E-Commerce & SaaS Architecture",
+      "SaaS & Multi-Tenant Systems",
       "API & Database Optimization",
     ],
     tech: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "MongoDB"],
@@ -54,17 +57,17 @@ const services = [
   {
     num: "03",
     id: "custom",
-    title: "Custom Software Solutions",
-    subtitle: "Tailored Business Automation",
+    title: "Custom Software & Cloud",
+    subtitle: "Business Automation & DevOps",
     description:
-      "End-to-end custom software engineered around your exact operational workflows — eliminating bottlenecks and legacy limitations.",
+      "End-to-end custom software and cloud infrastructure engineered around your exact workflows — eliminating bottlenecks and legacy limits.",
     icon: Code2,
     gradient: "from-[#2563EB] to-[#38BDF8]",
     deliverables: [
       "ERP, CRM & Inventory Systems",
-      "Microservices & Cloud",
+      "Microservices & Cloud DevOps",
       "Third-Party API & Payments",
-      "Automated Workflows",
+      "Automated CI/CD Pipelines",
     ],
     tech: ["Python", "FastAPI", "Docker", "AWS / Vercel", "Redis"],
   },
@@ -87,18 +90,69 @@ const services = [
   },
   {
     num: "05",
+    id: "marketing",
+    title: "Performance Digital Marketing",
+    subtitle: "Paid Acquisition & Revenue Growth",
+    description:
+      "Data-driven Meta, Google, and TikTok ad funnels engineered with conversion tracking and creative testing to maximize ROAS.",
+    icon: Megaphone,
+    gradient: "from-[#0EA5E9] to-[#6366F1]",
+    deliverables: [
+      "Meta, Google & TikTok Ads",
+      "Conversion Rate Optimization",
+      "Full-Funnel Lead Generation",
+      "Live ROAS & Attribution Dashboards",
+    ],
+    tech: ["Meta Ads", "Google Ads", "GA4", "Pixel / CAPI", "HubSpot"],
+  },
+  {
+    num: "06",
+    id: "seo",
+    title: "Technical SEO & Growth",
+    subtitle: "Search Authority & Organic Traffic",
+    description:
+      "Core Web Vitals optimization, semantic schema architecture, and authority strategies that rank your brand at the top of search.",
+    icon: Search,
+    gradient: "from-[#38BDF8] to-[#0284C7]",
+    deliverables: [
+      "Technical & On-Page SEO Audits",
+      "Core Web Vitals Optimization",
+      "Semantic Schema & Content Hubs",
+      "Local & Global Search Ranking",
+    ],
+    tech: ["Search Console", "Ahrefs", "Semrush", "Schema.org", "Lighthouse"],
+  },
+  {
+    num: "07",
+    id: "ecommerce",
+    title: "Headless E-Commerce",
+    subtitle: "High-Converting Digital Storefronts",
+    description:
+      "Custom Shopify, Next.js storefronts, and omnichannel inventory systems built for sub-second load times and 1-click checkouts.",
+    icon: ShoppingCart,
+    gradient: "from-[#3B82F6] to-[#818CF8]",
+    deliverables: [
+      "Custom Next.js & Shopify Stores",
+      "Stripe & Local Payment Gateways",
+      "Real-Time Inventory & Order Sync",
+      "Abandoned Cart Recovery Flows",
+    ],
+    tech: ["Shopify Plus", "Next.js", "Stripe", "WooCommerce", "Sanity"],
+  },
+  {
+    num: "08",
     id: "innovation",
     title: "Digital Innovation & UI/UX",
     subtitle: "Product Strategy & Design Systems",
     description:
-      "From raw concept to investor-ready MVP, we craft futuristic design systems, interactive prototypes, and scalable product roadmaps.",
+      "From raw concept to investor-ready MVP, we craft futuristic design systems, interactive prototypes, and memorable brand identities.",
     icon: Sparkles,
     gradient: "from-[#6366F1] to-[#38BDF8]",
     deliverables: [
       "UI/UX Design Systems",
       "Rapid MVP for Startups",
-      "Technical Architecture Audits",
-      "Performance & Security Upgrades",
+      "Brand Identity & Prototyping",
+      "UX Audits & Modernization",
     ],
     tech: ["Figma", "Framer Motion", "Tailwind CSS", "Design Tokens"],
   },
@@ -147,26 +201,25 @@ export default function ServicesPage() {
         >
           <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-[#0B1120]/75 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#38BDF8]">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>OUR CAPABILITIES</span>
+            <span>FULL-SPECTRUM CAPABILITIES</span>
           </div>
 
           <h1 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Engineering Solutions for{" "}
+            Engineering & Growth for{" "}
             <span className="text-gradient">Modern Enterprises</span>
           </h1>
 
           <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
-            From high-converting web platforms and mobile apps to autonomous AI
-            systems, NEXORA delivers end-to-end software engineered for
-            measurable business growth.
+            From high-converting web platforms, mobile apps, and autonomous AI
+            to performance marketing and technical SEO — NEXORA delivers
+            end-to-end digital scale.
           </p>
         </motion.div>
 
-        {/* Balanced Bento Services Grid */}
+        {/* Balanced 8-Card Bento Services Grid */}
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-2">
           {services.map((service, index) => {
             const Icon = service.icon;
-            const isFullWidth = index === services.length - 1;
 
             return (
               <motion.div
@@ -174,10 +227,8 @@ export default function ServicesPage() {
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: index * 0.06 }}
-                className={`group glass-card relative overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#38BDF8]/45 hover:shadow-[0_12px_40px_rgba(59,130,246,0.18)] ${
-                  isFullWidth ? "lg:col-span-2" : ""
-                }`}
+                transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
+                className="group glass-card relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#38BDF8]/45 hover:shadow-[0_12px_40px_rgba(59,130,246,0.18)]"
               >
                 {/* Top Gradient Accent Line */}
                 <div
@@ -187,83 +238,70 @@ export default function ServicesPage() {
                 {/* Subtle Corner Hover Glow */}
                 <div className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-[#38BDF8]/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
 
-                <div
-                  className={`flex flex-col gap-5 ${
-                    isFullWidth
-                      ? "lg:flex-row lg:items-center lg:justify-between"
-                      : ""
-                  }`}
-                >
-                  {/* Left / Top Info */}
-                  <div className={isFullWidth ? "lg:max-w-xl" : ""}>
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3.5">
-                        <div
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${service.gradient} text-white shadow-lg shadow-[#3B82F6]/25 transition-transform duration-300 group-hover:scale-105`}
-                        >
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <div>
-                          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#38BDF8]">
-                            {service.subtitle}
-                          </p>
-                          <h2 className="font-heading text-xl font-bold text-white">
-                            {service.title}
-                          </h2>
-                        </div>
-                      </div>
-
-                      <span className="font-mono text-xs font-bold text-slate-600 transition-colors group-hover:text-[#38BDF8]/80">
-                        {service.num}
-                      </span>
-                    </div>
-
-                    <p className="mt-3.5 text-sm leading-relaxed text-slate-300">
-                      {service.description}
-                    </p>
-
-                    {/* Tech Stack Badges */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {service.tech.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-white/10 bg-[#0B1120]/80 px-2.5 py-0.5 font-mono text-[11px] text-slate-300 transition-colors group-hover:border-[#38BDF8]/25"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Deliverables Box */}
-                  <div
-                    className={`rounded-xl border border-white/10 bg-[#0B1120]/65 p-4 ${
-                      isFullWidth ? "lg:min-w-[380px]" : ""
-                    }`}
-                  >
-                    <div className="mb-2.5 flex items-center justify-between">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                        Key Deliverables
-                      </span>
-                      <Link
-                        href="/contact"
-                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#38BDF8] opacity-80 transition-opacity hover:opacity-100"
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3.5">
+                      <div
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${service.gradient} text-white shadow-lg shadow-[#3B82F6]/25 transition-transform duration-300 group-hover:scale-105`}
                       >
-                        Inquire <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#38BDF8]">
+                          {service.subtitle}
+                        </p>
+                        <h2 className="font-heading text-xl font-bold text-white">
+                          {service.title}
+                        </h2>
+                      </div>
                     </div>
-                    <ul className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
-                      {service.deliverables.map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-center gap-2 text-xs text-slate-200"
-                        >
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
+
+                    <span className="font-mono text-xs font-bold text-slate-600 transition-colors group-hover:text-[#38BDF8]/80">
+                      {service.num}
+                    </span>
                   </div>
+
+                  <p className="mt-3.5 text-sm leading-relaxed text-slate-300">
+                    {service.description}
+                  </p>
+
+                  {/* Tech Stack Badges */}
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {service.tech.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full border border-white/10 bg-[#0B1120]/80 px-2.5 py-0.5 font-mono text-[11px] text-slate-300 transition-colors group-hover:border-[#38BDF8]/25"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Deliverables Box */}
+                <div className="mt-5 rounded-xl border border-white/10 bg-[#0B1120]/65 p-4">
+                  <div className="mb-2.5 flex items-center justify-between">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      Key Deliverables
+                    </span>
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#38BDF8] opacity-80 transition-opacity hover:opacity-100"
+                    >
+                      Inquire <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                  <ul className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
+                    {service.deliverables.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-center gap-2 text-xs text-slate-200"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </motion.div>
             );
